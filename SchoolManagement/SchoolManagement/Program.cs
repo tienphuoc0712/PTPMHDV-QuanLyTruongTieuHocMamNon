@@ -33,6 +33,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AdminService>();
 builder.Services.AddScoped<SchoolService>();
 builder.Services.AddScoped<ParentService>();
+builder.Services.AddScoped<PeopleService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

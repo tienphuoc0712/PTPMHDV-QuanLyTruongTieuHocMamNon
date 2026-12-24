@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
     <script src="app.js"></script>
+    <script src="people.js"></script> <!-- THÊM a -->
 </head>
 <body ng-controller="Main as vm" ng-cloak>
 
@@ -23,6 +24,8 @@
             <b>Quản lý trường học</b>
             <button ng-click="vm.tab='students'">Học sinh</button>
             <button ng-if="vm.isStaff" ng-click="vm.tab='classes'">Lớp học</button>
+            <!-- THÊM b -->
+            <button ng-if="vm.isAdmin" ng-click="vm.tab='people'">Giáo viên, phụ huynh</button>
             <span>{{vm.user.name}}</span>
             <button ng-click="vm.logout()">Đăng xuất</button>
         </header>
@@ -102,6 +105,9 @@
             </div>
         </main>
 
+        <!-- THÊM c -->
+        <main ng-if="vm.tab=='people'" ng-controller="People as pp" ng-include="'people.html'"></main>
+
         <main ng-if="vm.tab=='classes'">
             <table>
                 <tr><th>Tên lớp</th><th>Sĩ số</th><th ng-if="vm.isAdmin"></th></tr>
@@ -116,6 +122,11 @@
             </table>
             <form class="bar" ng-if="vm.isAdmin" ng-submit="vm.saveClass()">
                 <input ng-model="vm.room.name" placeholder="Tên lớp" required maxlength="50">
+                <!-- THÊM d -->
+                <select ng-controller="TeacherPick as tp" ng-model="vm.room.teacherId"
+                        ng-options="t.id as t.fullName for t in tp.list">
+                    <option value="">Chọn giáo viên</option>
+                </select>
                 <button>{{vm.room.id ? 'Lưu' : 'Thêm lớp'}}</button>
             </form>
         </main>

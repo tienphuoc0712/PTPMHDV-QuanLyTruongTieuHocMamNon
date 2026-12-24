@@ -1,0 +1,41 @@
+﻿<div class="bar">
+    <button ng-click="pp.open('teachers')">Giáo viên</button>
+    <button ng-click="pp.open('parents')">Phụ huynh</button>
+    <input ng-model="pp.search" placeholder="Tìm kiếm">
+    <button ng-click="pp.page=1; pp.load()">Tìm</button>
+</div>
+<p>{{pp.msg}}</p>
+
+<table>
+    <tr>
+        <th>Họ tên</th>
+        <th ng-if="pp.type=='parents'">Điện thoại</th>
+        <th ng-if="pp.type=='parents'">Email</th>
+        <th></th>
+    </tr>
+    <tr ng-repeat="x in pp.items">
+        <td>{{x.fullName}}</td>
+        <td ng-if="pp.type=='parents'">{{x.phone}}</td>
+        <td ng-if="pp.type=='parents'">{{x.email}}</td>
+        <td><button ng-click="pp.edit(x)">Sửa</button> <button ng-click="pp.remove(x)">Xóa</button></td>
+    </tr>
+</table>
+
+<div class="bar">
+    <button ng-click="pp.page=pp.page-1; pp.load()" ng-disabled="pp.page<=1">Trước</button>
+    <span>Trang {{pp.page}} · {{pp.total}} người</span>
+    <button ng-click="pp.page=pp.page+1; pp.load()" ng-disabled="pp.page*10>=pp.total">Sau</button>
+</div>
+
+<form class="bar" ng-submit="pp.save()" ng-if="pp.type=='teachers' || pp.form.id">
+    <h3>{{pp.form.id ? 'Sửa' : 'Thêm giáo viên'}}</h3>
+    <input ng-model="pp.form.fullName" placeholder="Họ tên" required>
+    <input ng-if="pp.type=='parents'" ng-model="pp.form.phone" placeholder="Điện thoại" required>
+    <input ng-if="pp.type=='parents'" type="email" ng-model="pp.form.email" placeholder="Email">
+    <select ng-model="pp.form.userId"
+            ng-options="a.id as (a.fullName + ' - ' + a.email) for a in pp.accounts">
+        <option value="">Chưa gắn tài khoản</option>
+    </select>
+    <button>Lưu</button>
+    <button type="button" ng-click="pp.form={}">Hủy</button>
+</form>
