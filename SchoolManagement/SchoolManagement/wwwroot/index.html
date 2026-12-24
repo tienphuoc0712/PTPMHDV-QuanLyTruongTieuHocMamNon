@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="vi" ng-app="school">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý trường mầm non - tiểu học</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="app.js"></script>
+</head>
+<body ng-controller="Main as vm" ng-cloak>
+
+    <form class="login" ng-if="!vm.user" ng-submit="vm.login()">
+        <h2>Đăng nhập</h2>
+        <input type="email" ng-model="vm.auth.email" placeholder="Email" required>
+        <input type="password" ng-model="vm.auth.password" placeholder="Mật khẩu" required>
+        <button>Đăng nhập</button>
+        <p class="msg">{{vm.msg}}</p>
+    </form>
+
+    <div ng-if="vm.user">
+        <header>
+            <b>Quản lý trường học</b>
+            <button ng-click="vm.tab='students'">Học sinh</button>
+            <button ng-if="vm.isStaff" ng-click="vm.tab='classes'">Lớp học</button>
+            <span>{{vm.user.name}}</span>
+            <button ng-click="vm.logout()">Đăng xuất</button>
+        </header>
+        <p class="msg">{{vm.msg}}</p>
+
+        <main ng-if="vm.tab=='students'">
+            <div class="bar">
+                <input ng-model="vm.q.search" placeholder="Tìm theo tên">
+                <select ng-if="vm.isStaff" ng-model="vm.q.classId"
+                        ng-options="c.id as c.name for c in vm.classes">
+                    <option value="">Tất cả lớp</option>
+                </select>
+                <select ng-model="vm.q.sort">
+                    <option value="name">Sắp theo tên</option>
+                    <option value="dob">Sắp theo ngày sinh</option>
+                </select>
+                <label><input type="checkbox" ng-model="vm.q.desc"> Giảm dần</label>
+                <button ng-click="vm.search()">Tìm</button>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Họ tên</th>
+                    <th>Ngày sinh</th>
+                    <th>Lớp</th>
+                    <th>Phụ huynh</th>
+                    <th>Sức khỏe</th>
+                    <th>Chế độ ăn</th>
+                    <th ng-if="vm.isAdmin"></th>
+                </tr>
+                <tr ng-repeat="s in vm.students">
+                    <td>{{s.fullName}}</td>
+                    <td>{{s.dateOfBirth | date:'dd/MM/yyyy'}}</td>
+                    <td>{{s.className}}</td>
+                    <td>{{s.parentName}}</td>
+                    <td>{{s.healthNote}}</td>
+                    <td>{{s.dietNote}}</td>
+                    <td ng-if="vm.isAdmin">
+                        <button ng-click="vm.editStudent(s)">Sửa</button>
+                        <button ng-click="vm.deleteStudent(s)">Xóa</button>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="bar">
+                <button ng-click="vm.go(-1)" ng-disabled="vm.q.page<=1">Trước</button>
+                <span>Trang {{vm.q.page}} · {{vm.total}} học sinh</span>
+                <button ng-click="vm.go(1)" ng-disabled="vm.q.page*vm.q.size>=vm.total">Sau</button>
+            </div>
+
+            <div ng-if="vm.isAdmin">
+                <form name="sf" class="bar" ng-submit="vm.saveStudent()">
+                    <h3>{{vm.student.id ? 'Sửa' : 'Thêm'}} học sinh</h3>
+                    <input ng-model="vm.student.fullName" placeholder="Họ tên" required>
+                    <input type="date" ng-model="vm.student.dateOfBirth" required>
+                    <select ng-model="vm.student.classRoomId" required
+                            ng-options="c.id as c.name for c in vm.classes">
+                        <option value="">Chọn lớp</option>
+                    </select>
+                    <select ng-model="vm.student.parentId" required
+                            ng-options="p.id as (p.fullName + ' - ' + p.phone) for p in vm.parents">
+                        <option value="">Chọn phụ huynh</option>
+                    </select>
+                    <input ng-model="vm.student.healthNote" placeholder="Sức khỏe">
+                    <input ng-model="vm.student.dietNote" placeholder="Chế độ ăn">
+                    <button ng-disabled="sf.$invalid">Lưu</button>
+                    <button type="button" ng-click="vm.student={}">Hủy</button>
+                </form>
+
+                <form name="pf" class="bar" ng-submit="vm.addParent()">
+                    <h3>Thêm phụ huynh</h3>
+                    <input ng-model="vm.parent.fullName" placeholder="Họ tên" required>
+                    <input ng-model="vm.parent.phone" placeholder="Số điện thoại" required>
+                    <input type="email" ng-model="vm.parent.email" placeholder="Email">
+                    <button ng-disabled="pf.$invalid">Thêm</button>
+                </form>
+            </div>
+        </main>
+
+        <main ng-if="vm.tab=='classes'">
+            <table>
+                <tr><th>Tên lớp</th><th>Sĩ số</th><th ng-if="vm.isAdmin"></th></tr>
+                <tr ng-repeat="c in vm.classes">
+                    <td>{{c.name}}</td>
+                    <td>{{c.studentCount}}</td>
+                    <td ng-if="vm.isAdmin">
+                        <button ng-click="vm.editClass(c)">Sửa</button>
+                        <button ng-click="vm.deleteClass(c)">Xóa</button>
+                    </td>
+                </tr>
+            </table>
+            <form class="bar" ng-if="vm.isAdmin" ng-submit="vm.saveClass()">
+                <input ng-model="vm.room.name" placeholder="Tên lớp" required maxlength="50">
+                <button>{{vm.room.id ? 'Lưu' : 'Thêm lớp'}}</button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
