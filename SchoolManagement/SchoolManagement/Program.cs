@@ -31,6 +31,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddScoped<AdminService>();
+builder.Services.AddScoped<SchoolService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
