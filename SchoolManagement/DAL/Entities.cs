@@ -9,6 +9,9 @@ public abstract class BaseEntity
     public int Id { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public bool IsDeleted { get; set; }
+
+    [System.ComponentModel.DataAnnotations.ConcurrencyCheck]
+    public int Version { get; set; } = 1;
 }
 
 public class Teacher : BaseEntity

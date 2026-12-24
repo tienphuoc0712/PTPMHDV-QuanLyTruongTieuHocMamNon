@@ -1,4 +1,6 @@
-﻿using BLL.Services;
+﻿using System.Security.Claims;
+using BLL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace SchoolManagement.Controllers;
@@ -33,4 +35,12 @@ public class AuthController(AuthService auth, IWebHostEnvironment env,
     [HttpPost("reset-password")]
     public async Task<IActionResult> Reset(ResetDto dto) =>
         await auth.ResetPasswordAsync(dto) ? Ok() : BadRequest();
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me() => Ok(new
+    {
+        name = User.Identity!.Name,
+        roles = User.FindAll(ClaimTypes.Role).Select(c => c.Value)
+    });
 }
