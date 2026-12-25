@@ -1,0 +1,62 @@
+﻿<p>{{at.msg}}</p>
+
+<div ng-if="vm.isStaff">
+    <h3>Điểm danh</h3>
+    <div class="bar">
+        <select ng-model="at.classId" ng-options="c.id as c.name for c in at.classes" ng-change="at.load()">
+            <option value="">Chọn lớp</option>
+        </select>
+        <input type="date" ng-model="at.date" ng-change="at.load()">
+        <button ng-click="at.save()" ng-disabled="!at.rows.length">Lưu điểm danh</button>
+    </div>
+    <table>
+        <tr><th>Học sinh</th><th>Trạng thái</th><th>Ghi chú</th><th>Đã lưu</th></tr>
+        <tr ng-repeat="r in at.rows">
+            <td>{{r.fullName}}</td>
+            <td><select ng-model="r.status" ng-options="o.id as o.name for o in at.statuses"></select></td>
+            <td><input ng-model="r.note"></td>
+            <td>{{r.saved ? 'Rồi' : 'Chưa'}}</td>
+        </tr>
+    </table>
+</div>
+
+<h3>Lịch sử chuyên cần</h3>
+<div class="bar">
+    <select ng-model="at.childId" ng-options="s.id as s.fullName for s in at.students" ng-change="at.history()">
+        <option value="">Chọn học sinh</option>
+    </select>
+</div>
+<table>
+    <tr ng-repeat="a in at.records">
+        <td>{{a.date | date:'dd/MM/yyyy'}}</td>
+        <td>{{at.statuses[a.status].name}}</td>
+        <td>{{a.note}}</td>
+    </tr>
+</table>
+
+<h3>Đơn xin nghỉ</h3>
+<form name="lf" class="bar" ng-submit="at.send()" ng-if="!vm.isStaff || vm.isAdmin">
+    <select ng-model="at.leave.studentId" required ng-options="s.id as s.fullName for s in at.students">
+        <option value="">Chọn học sinh</option>
+    </select>
+    Từ <input type="date" ng-model="at.leave.fromDate" required>
+    đến <input type="date" ng-model="at.leave.toDate" required>
+    <input ng-model="at.leave.reason" placeholder="Lý do" required maxlength="500">
+    <button ng-disabled="lf.$invalid">Gửi đơn</button>
+</form>
+<table>
+    <tr><th>Học sinh</th><th>Từ ngày</th><th>Đến ngày</th><th>Lý do</th><th>Trạng thái</th><th></th></tr>
+    <tr ng-repeat="l in at.leaves">
+        <td>{{l.studentName}}</td>
+        <td>{{l.fromDate | date:'dd/MM/yyyy'}}</td>
+        <td>{{l.toDate | date:'dd/MM/yyyy'}}</td>
+        <td>{{l.reason}}</td>
+        <td>{{at.leaveNames[l.status]}} {{l.rejectReason}}</td>
+        <td>
+            <span ng-if="vm.isStaff && l.status==0">
+                <button ng-click="at.approve(l)">Duyệt</button>
+                <button ng-click="at.reject(l)">Từ chối</button>
+            </span>
+        </td>
+    </tr>
+</table>
