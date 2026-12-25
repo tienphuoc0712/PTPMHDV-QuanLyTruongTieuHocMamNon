@@ -1,0 +1,24 @@
+﻿<h3>Tin nhắn</h3>
+<p>{{ct.msg}}</p>
+<div class="bar">
+    <button ng-repeat="c in ct.contacts" ng-click="ct.open(c)">
+        {{c.fullName}} <b ng-if="c.unread">({{c.unread}})</b>
+    </button>
+    <span ng-if="!ct.contacts.length">Chưa có người liên hệ</span>
+</div>
+
+<div ng-if="ct.current">
+    <h3>{{ct.current.fullName}} - {{ct.current.email}}</h3>
+    <button ng-click="ct.open(ct.current)">Tải lại</button>
+    <table>
+        <tr ng-repeat="m in ct.items">
+            <td style="width:160px">{{m.createdAt | date:'dd/MM HH:mm'}}</td>
+            <td style="width:120px"><b>{{m.mine ? 'Bạn' : ct.current.fullName}}</b></td>
+            <td>{{m.content}}</td>
+        </tr>
+    </table>
+    <form class="bar" ng-submit="ct.send()">
+        <input ng-model="ct.text" placeholder="Nhập tin nhắn" required maxlength="1000" style="flex:1">
+        <button>Gửi</button>
+    </form>
+</div>

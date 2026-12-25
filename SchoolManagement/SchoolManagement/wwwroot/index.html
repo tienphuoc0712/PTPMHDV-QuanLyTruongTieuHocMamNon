@@ -9,6 +9,7 @@
     <script src="app.js"></script>
     <script src="people.js"></script>
     <script src="attendance.js"></script>
+    <script src="messages.js"></script>
 </head>
 <body ng-controller="Main as vm" ng-cloak>
 
@@ -27,6 +28,7 @@
             <button ng-if="vm.isStaff" ng-click="vm.tab='classes'">Lớp học</button>
             <button ng-if="vm.isAdmin" ng-click="vm.tab='people'">Giáo viên, phụ huynh</button>
             <button ng-click="vm.tab='attendance'">Điểm danh, nghỉ phép</button>
+            <button ng-click="vm.tab='messages'">Tin nhắn</button>
             <span>{{vm.user.name}}</span>
             <button ng-click="vm.logout()">Đăng xuất</button>
         </header>
@@ -109,6 +111,8 @@
         <main ng-if="vm.tab=='people'" ng-controller="People as pp" ng-include="'people.html'"></main>
 
         <main ng-if="vm.tab=='attendance'" ng-controller="Attend as at" ng-include="'attendance.html'"></main>
+
+        <main ng-if="vm.tab=='messages'" ng-controller="Chat as ct" ng-include="'messages.html'"></main>
 
         <main ng-if="vm.tab=='classes'">
             <table>
