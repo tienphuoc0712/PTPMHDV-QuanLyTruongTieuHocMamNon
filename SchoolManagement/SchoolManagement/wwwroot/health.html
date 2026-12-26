@@ -1,0 +1,34 @@
+﻿<h3>Sức khỏe và chế độ ăn</h3>
+<p>{{hc.msg}}</p>
+<div class="bar">
+    <input ng-model="hc.q.search" placeholder="Tìm theo tên">
+    <select ng-if="vm.isStaff" ng-model="hc.q.classId" ng-options="c.id as c.name for c in vm.classes">
+        <option value="">Tất cả lớp</option>
+    </select>
+    <button ng-click="hc.q.page=1; hc.load()">Tìm</button>
+</div>
+
+<table>
+    <tr><th>Học sinh</th><th>Lớp</th><th>Sức khỏe</th><th>Chế độ ăn</th><th ng-if="vm.isStaff"></th></tr>
+    <tr ng-repeat="s in hc.items">
+        <td>{{s.fullName}}</td>
+        <td>{{s.className}}</td>
+        <td>{{s.healthNote}}</td>
+        <td>{{s.dietNote}}</td>
+        <td ng-if="vm.isStaff"><button ng-click="hc.edit(s)">Cập nhật</button></td>
+    </tr>
+</table>
+
+<div class="bar">
+    <button ng-click="hc.q.page=hc.q.page-1; hc.load()" ng-disabled="hc.q.page<=1">Trước</button>
+    <span>Trang {{hc.q.page}} · {{hc.total}} học sinh</span>
+    <button ng-click="hc.q.page=hc.q.page+1; hc.load()" ng-disabled="hc.q.page*hc.q.size>=hc.total">Sau</button>
+</div>
+
+<form class="bar" ng-if="hc.form" ng-submit="hc.save()">
+    <h3>{{hc.form.fullName}}</h3>
+    <input ng-model="hc.form.healthNote" placeholder="Sức khỏe" maxlength="1000" style="flex:1">
+    <input ng-model="hc.form.dietNote" placeholder="Chế độ ăn" maxlength="1000" style="flex:1">
+    <button>Lưu</button>
+    <button type="button" ng-click="hc.form=null">Hủy</button>
+</form>

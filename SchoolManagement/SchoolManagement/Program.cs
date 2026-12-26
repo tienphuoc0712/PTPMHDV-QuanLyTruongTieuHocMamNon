@@ -36,6 +36,7 @@ builder.Services.AddScoped<ParentService>();
 builder.Services.AddScoped<PeopleService>();
 builder.Services.AddScoped<AttendanceService>();
 builder.Services.AddScoped<MessageService>();
+builder.Services.AddScoped<HealthService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
