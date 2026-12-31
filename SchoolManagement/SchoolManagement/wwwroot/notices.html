@@ -1,0 +1,22 @@
+﻿<p class="msg">{{nc.msg}}</p>
+
+<form class="bar" ng-if="vm.isStaff" ng-submit="nc.send()">
+    <h3>Gửi thông báo sự kiện</h3>
+    <select ng-model="nc.form.classId" ng-options="c.id as c.name for c in vm.classes">
+        <option value="">Toàn trường</option>
+    </select>
+    <input ng-model="nc.form.title" placeholder="Tiêu đề" required maxlength="200">
+    <input ng-model="nc.form.content" placeholder="Nội dung" required maxlength="2000" style="flex:1">
+    <label><input type="checkbox" ng-model="nc.form.sms"> Gửi cả SMS</label>
+    <button>Gửi</button>
+</form>
+
+<h3>Thông báo của tôi</h3>
+<table>
+    <tr ng-repeat="n in nc.items">
+        <td>{{n.createdAt | date:'dd/MM HH:mm'}}</td>
+        <td><b>{{n.title}}</b></td>
+        <td>{{n.content}}</td>
+        <td><button ng-if="!n.isRead" ng-click="nc.read(n)">Đã đọc</button></td>
+    </tr>
+</table>

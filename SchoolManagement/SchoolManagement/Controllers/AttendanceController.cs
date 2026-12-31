@@ -1,19 +1,28 @@
 ﻿using BLL.Services;
+using Hangfire;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace SchoolManagement.Controllers;
 
 [Route("api")]
-public class AttendanceController(AttendanceService service) : SchoolBase
+public class AttendanceController(AttendanceService service, IBackgroundJobClient jobs) : SchoolBase
 {
     [HttpGet("attendance"), Authorize(Roles = "Admin,Teacher")]
     public async Task<IActionResult> Sheet(int classId, DateOnly date) =>
         await service.SheetAsync(IsAdmin, classId, date) is { } x ? Ok(x) : NotFound();
 
     [HttpPost("attendance"), Authorize(Roles = "Admin,Teacher")]
-    public async Task<IActionResult> Save(AttendanceDto dto) =>
-        Reply(await service.SaveAsync(IsAdmin, dto));
+    public async Task<IActionResult> Save(AttendanceDto dto)
+    {
+        var result = await service.SaveAsync(IsAdmin, dto);
+        if (result == Result.Ok)
+        {
+            var (classId, date) = (dto.ClassId, dto.Date.ToString("yyyy-MM-dd"));
+            jobs.Enqueue<AlertService>(a => a.SendAbsenceAsync(classId, date));
+        }
+        return Reply(result);
+    }
 
     [HttpGet("attendance/student/{id}")]
     public async Task<IActionResult> History(int id) =>

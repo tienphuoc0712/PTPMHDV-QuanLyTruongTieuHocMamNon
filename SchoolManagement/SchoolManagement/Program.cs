@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using BLL.Services;
 using DAL;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -9,10 +10,13 @@ using Microsoft.OpenApi.Models;
 using SchoolManagement.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+var connection = builder.Configuration.GetConnectionString("Default");
 
-
-builder.Services.AddDbContext<AppDbContext>(o =>
-    o.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connection));
+builder.Services.AddHangfire(c => c.UseSimpleAssemblyNameTypeSerializer()
+    .UseRecommendedSerializerSettings()
+    .UseSqlServerStorage(connection));
+builder.Services.AddHangfireServer();
 
 builder.Services.AddIdentityCore<AppUser>(o => o.User.RequireUniqueEmail = true)
     .AddRoles<IdentityRole>()
@@ -41,6 +45,9 @@ builder.Services.AddScoped<HealthService>();
 builder.Services.AddScoped<ResultService>();
 builder.Services.AddScoped<StatisticService>();
 builder.Services.AddScoped<FileService>();
+builder.Services.AddScoped<MessageSender>();
+builder.Services.AddScoped<AlertService>();
+builder.Services.AddScoped<NoticeService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -85,6 +92,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseHangfireDashboard("/hangfire");
 }
 
 app.UseHttpsRedirection();

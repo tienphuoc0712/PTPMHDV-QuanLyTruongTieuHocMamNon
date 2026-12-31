@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using BLL.Services;
+using Hangfire;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,8 +8,7 @@ namespace SchoolManagement.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AuthService auth, IWebHostEnvironment env,
-    ILogger<AuthController> logger) : ControllerBase
+public class AuthController(AuthService auth, IBackgroundJobClient jobs) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
@@ -25,10 +25,9 @@ public class AuthController(AuthService auth, IWebHostEnvironment env,
     }
 
     [HttpPost("forgot-password")]
-    public async Task<IActionResult> Forgot([FromBody] string email)
+    public IActionResult Forgot([FromBody] string email)
     {
-        var token = await auth.CreateResetTokenAsync(email);
-        if (token != null && env.IsDevelopment()) logger.LogInformation("Reset token: {Token}", token);
+        jobs.Enqueue<AlertService>(a => a.SendResetAsync(email));
         return Ok();
     }
 
