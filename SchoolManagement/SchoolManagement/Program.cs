@@ -10,6 +10,7 @@ using SchoolManagement.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
@@ -39,6 +40,7 @@ builder.Services.AddScoped<MessageService>();
 builder.Services.AddScoped<HealthService>();
 builder.Services.AddScoped<ResultService>();
 builder.Services.AddScoped<StatisticService>();
+builder.Services.AddScoped<FileService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

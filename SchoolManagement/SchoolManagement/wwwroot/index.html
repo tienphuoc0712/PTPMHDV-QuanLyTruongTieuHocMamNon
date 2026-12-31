@@ -13,6 +13,7 @@
     <script src="health.js"></script>
     <script src="results.js"></script>
     <script src="reports.js"></script>
+    <script src="files.js"></script>
 </head>
 <body ng-controller="Main as vm" ng-cloak>
 
@@ -34,6 +35,7 @@
             <button ng-click="vm.tab='attendance'">Điểm danh, nghỉ phép</button>
             <button ng-click="vm.tab='health'">Sức khỏe, ăn uống</button>
             <button ng-click="vm.tab='results'">Kết quả học tập</button>
+            <button ng-click="vm.tab='files'">Xuất, nhập file</button>
             <button ng-click="vm.tab='messages'">Tin nhắn</button>
             <span>{{vm.user.name}}</span>
             <button ng-click="vm.logout()">Đăng xuất</button>
@@ -119,6 +121,7 @@
         <main ng-if="vm.tab=='attendance'" ng-controller="Attend as at" ng-include="'attendance.html'"></main>
         <main ng-if="vm.tab=='health'" ng-controller="Health as hc" ng-include="'health.html'"></main>
         <main ng-if="vm.tab=='results'" ng-controller="Results as rs" ng-include="'results.html'"></main>
+        <main ng-if="vm.tab=='files'" ng-controller="Files as fc" ng-include="'files.html'"></main>
         <main ng-if="vm.tab=='messages'" ng-controller="Chat as ct" ng-include="'messages.html'"></main>
 
         <main ng-if="vm.tab=='classes'">

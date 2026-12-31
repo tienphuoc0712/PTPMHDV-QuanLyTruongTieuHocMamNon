@@ -1,0 +1,29 @@
+﻿<p class="msg">{{fc.msg}}</p>
+<ul><li ng-repeat="e in fc.errors">{{e}}</li></ul>
+
+<div ng-if="vm.isStaff">
+    <h3>Xuất danh sách học sinh</h3>
+    <div class="bar">
+        <button ng-click="fc.export('xlsx')">Tải Excel</button>
+        <button ng-click="fc.export('csv')">Tải CSV</button>
+    </div>
+</div>
+
+<div ng-if="vm.isAdmin">
+    <h3>Nhập học sinh từ file</h3>
+    <p>Cột: Họ tên, Ngày sinh (dd/MM/yyyy), Lớp, SĐT phụ huynh, Sức khỏe, Chế độ ăn.</p>
+    <div class="bar">
+        <input type="file" id="importFile" accept=".xlsx,.csv">
+        <button ng-click="fc.upload()">Nhập</button>
+    </div>
+</div>
+
+<h3>Phiếu điểm PDF</h3>
+<div class="bar">
+    <select ng-model="fc.studentId" ng-options="s.id as s.fullName for s in fc.students">
+        <option value="">Chọn học sinh</option>
+    </select>
+    <input ng-model="fc.year" placeholder="Năm học">
+    <select ng-model="fc.term"><option value="HK1">Học kỳ 1</option><option value="HK2">Học kỳ 2</option></select>
+    <button ng-click="fc.pdf()" ng-disabled="!fc.studentId">Tải phiếu điểm</button>
+</div>
