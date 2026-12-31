@@ -1,0 +1,7 @@
+$kind: http-request
+name: /api/messages/contacts
+url: "{{baseUrl}}/api/messages/contacts"
+method: GET
+settings: {}
+examples: ./.resources/-api-messages-contacts.resources/examples
+order: 1000

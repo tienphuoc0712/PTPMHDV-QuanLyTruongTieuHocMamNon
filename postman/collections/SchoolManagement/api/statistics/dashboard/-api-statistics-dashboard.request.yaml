@@ -1,0 +1,7 @@
+$kind: http-request
+name: /api/statistics/dashboard
+url: "{{baseUrl}}/api/statistics/dashboard"
+method: GET
+settings: {}
+examples: ./.resources/-api-statistics-dashboard.resources/examples
+order: 1000

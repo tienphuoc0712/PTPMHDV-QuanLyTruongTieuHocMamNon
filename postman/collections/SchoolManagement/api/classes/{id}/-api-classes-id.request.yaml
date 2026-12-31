@@ -1,0 +1,18 @@
+$kind: http-request
+name: /api/classes/:id
+url: "{{baseUrl}}/api/classes/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "1009"
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "teacherId": 8156
+    }
+settings: {}
+examples: ./.resources/-api-classes-id.resources/examples
+order: 1000

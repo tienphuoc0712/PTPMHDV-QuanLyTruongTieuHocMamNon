@@ -1,0 +1,23 @@
+$kind: http-request
+name: /api/students/:id
+url: "{{baseUrl}}/api/students/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "1009"
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "string",
+      "dateOfBirth": "2024-12-21",
+      "classRoomId": 9169,
+      "parentId": 966,
+      "healthNote": "string",
+      "dietNote": "string",
+      "version": 6080
+    }
+settings: {}
+examples: ./.resources/-api-students-id-1.resources/examples
+order: 2000

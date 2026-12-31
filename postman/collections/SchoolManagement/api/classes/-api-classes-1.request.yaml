@@ -1,0 +1,16 @@
+$kind: http-request
+name: /api/classes
+url: "{{baseUrl}}/api/classes"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "string",
+      "teacherId": 8156
+    }
+settings: {}
+examples: ./.resources/-api-classes-1.resources/examples
+order: 3000

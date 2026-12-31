@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/accounts
+url: "{{baseUrl}}/api/accounts?role=string"
+method: GET
+queryParams:
+  role: string
+settings: {}
+examples: ./.resources/-api-accounts.resources/examples
+order: 1000

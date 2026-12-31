@@ -1,0 +1,17 @@
+$kind: http-request
+name: /api/parents
+url: "{{baseUrl}}/api/parents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "string",
+      "phone": "string",
+      "email": "string"
+    }
+settings: {}
+examples: ./.resources/-api-parents-1.resources/examples
+order: 4000

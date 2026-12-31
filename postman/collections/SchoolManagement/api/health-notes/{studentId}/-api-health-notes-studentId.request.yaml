@@ -1,0 +1,19 @@
+$kind: http-request
+name: /api/health-notes/:studentId
+url: "{{baseUrl}}/api/health-notes/:studentId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  studentId: "1009"
+body:
+  type: json
+  content: |-
+    {
+      "healthNote": "string",
+      "dietNote": "string",
+      "version": 9257
+    }
+settings: {}
+examples: ./.resources/-api-health-notes-studentId.resources/examples
+order: 1000

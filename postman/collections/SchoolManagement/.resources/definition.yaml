@@ -1,0 +1,9 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: /
+  token: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"

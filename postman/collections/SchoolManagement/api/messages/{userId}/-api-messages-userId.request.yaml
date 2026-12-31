@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/messages/:userId
+url: "{{baseUrl}}/api/messages/:userId"
+method: GET
+pathVariables:
+  userId: string
+settings: {}
+examples: ./.resources/-api-messages-userId.resources/examples
+order: 1000

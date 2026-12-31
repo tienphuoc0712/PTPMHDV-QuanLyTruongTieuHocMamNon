@@ -1,0 +1,11 @@
+$kind: http-request
+name: /api/classes
+url: "{{baseUrl}}/api/classes?search=string&page=1&size=20"
+method: GET
+queryParams:
+  search: string
+  page: "1"
+  size: "20"
+settings: {}
+examples: ./.resources/-api-classes.resources/examples
+order: 2000

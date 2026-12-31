@@ -1,0 +1,15 @@
+$kind: http-request
+name: /api/files/students/import
+url: "{{baseUrl}}/api/files/students/import"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+settings: {}
+examples: ./.resources/-api-files-students-import.resources/examples
+order: 1000

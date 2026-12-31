@@ -1,0 +1,14 @@
+$kind: http-request
+name: /api/admin/users/:id/role
+url: "{{baseUrl}}/api/admin/users/:id/role"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: string
+body:
+  type: json
+  content: string
+settings: {}
+examples: ./.resources/-api-admin-users-id-role.resources/examples
+order: 1000

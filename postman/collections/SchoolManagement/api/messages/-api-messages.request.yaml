@@ -1,0 +1,16 @@
+$kind: http-request
+name: /api/messages
+url: "{{baseUrl}}/api/messages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "receiverId": "string",
+      "content": "string"
+    }
+settings: {}
+examples: ./.resources/-api-messages.resources/examples
+order: 3000

@@ -1,0 +1,28 @@
+$kind: http-request
+name: /api/attendance
+url: "{{baseUrl}}/api/attendance"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "classId": 6193,
+      "date": "2014-10-12",
+      "items": [
+        {
+          "studentId": 7113,
+          "status": 0,
+          "note": "string"
+        },
+        {
+          "studentId": 9613,
+          "status": 2,
+          "note": "string"
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/-api-attendance-1.resources/examples
+order: 3000

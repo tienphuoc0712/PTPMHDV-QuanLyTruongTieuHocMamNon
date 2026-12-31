@@ -1,0 +1,12 @@
+# Use this workspace to collaborate
+workspace:
+  id: b9f74d5a-2f8d-4580-85b8-6b75ecff87e8
+
+localResources:
+  specs:
+    - ../docs/swagger.json
+    - ../SchoolManagement/SchoolManagement/obj/Debug/net8.0/EndpointInfo/SchoolManagement.json
+
+cloudResources:
+  collections:
+    ../postman/collections/SchoolManagement: 7c81cdc5-e3ed-4b9f-9d35-7051e2b1180a

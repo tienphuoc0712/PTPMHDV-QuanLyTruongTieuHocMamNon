@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/leaves/:id/approve
+url: "{{baseUrl}}/api/leaves/:id/approve"
+method: PUT
+pathVariables:
+  id: "1009"
+settings: {}
+examples: ./.resources/-api-leaves-id-approve.resources/examples
+order: 1000

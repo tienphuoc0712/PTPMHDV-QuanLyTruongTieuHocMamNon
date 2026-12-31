@@ -1,0 +1,17 @@
+$kind: http-request
+name: /api/leaves/:id/reject
+url: "{{baseUrl}}/api/leaves/:id/reject"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "1009"
+body:
+  type: json
+  content: |-
+    {
+      "reason": "string"
+    }
+settings: {}
+examples: ./.resources/-api-leaves-id-reject.resources/examples
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+name: /api/leaves
+url: "{{baseUrl}}/api/leaves"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "studentId": 3782,
+      "fromDate": "2020-10-12",
+      "toDate": "2001-09-09",
+      "reason": "string"
+    }
+settings: {}
+examples: ./.resources/-api-leaves-1.resources/examples
+order: 3000

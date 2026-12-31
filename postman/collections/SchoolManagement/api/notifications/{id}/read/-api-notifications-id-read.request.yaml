@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/notifications/:id/read
+url: "{{baseUrl}}/api/notifications/:id/read"
+method: PUT
+pathVariables:
+  id: "1009"
+settings: {}
+examples: ./.resources/-api-notifications-id-read.resources/examples
+order: 1000

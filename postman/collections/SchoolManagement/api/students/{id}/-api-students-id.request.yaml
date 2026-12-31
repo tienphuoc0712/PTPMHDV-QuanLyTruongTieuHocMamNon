@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/students/:id
+url: "{{baseUrl}}/api/students/:id"
+method: GET
+pathVariables:
+  id: "1009"
+settings: {}
+examples: ./.resources/-api-students-id.resources/examples
+order: 1000

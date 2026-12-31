@@ -1,0 +1,7 @@
+$kind: http-request
+name: /api/leaves
+url: "{{baseUrl}}/api/leaves"
+method: GET
+settings: {}
+examples: ./.resources/-api-leaves.resources/examples
+order: 2000

@@ -1,0 +1,12 @@
+$kind: http-request
+name: /api/files/report-card/:studentId
+url: "{{baseUrl}}/api/files/report-card/:studentId?schoolYear=string&term=string"
+method: GET
+queryParams:
+  schoolYear: string
+  term: string
+pathVariables:
+  studentId: "1009"
+settings: {}
+examples: ./.resources/-api-files-report-card-studentId.resources/examples
+order: 1000

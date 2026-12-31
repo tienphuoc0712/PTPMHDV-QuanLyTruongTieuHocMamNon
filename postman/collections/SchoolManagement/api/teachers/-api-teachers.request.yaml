@@ -1,0 +1,11 @@
+$kind: http-request
+name: /api/teachers
+url: "{{baseUrl}}/api/teachers?search=string&page=1&size=10"
+method: GET
+queryParams:
+  search: string
+  page: "1"
+  size: "10"
+settings: {}
+examples: ./.resources/-api-teachers.resources/examples
+order: 2000

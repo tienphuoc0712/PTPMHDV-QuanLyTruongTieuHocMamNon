@@ -1,0 +1,18 @@
+$kind: http-request
+name: /api/notifications/event
+url: "{{baseUrl}}/api/notifications/event"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "classId": 9318,
+      "title": "string",
+      "content": "string",
+      "sms": false
+    }
+settings: {}
+examples: ./.resources/-api-notifications-event.resources/examples
+order: 1000

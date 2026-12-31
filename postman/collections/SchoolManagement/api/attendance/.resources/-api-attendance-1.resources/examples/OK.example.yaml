@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/attendance"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Authorization
+      value: Bearer <token>
+      description: "Added as a part of security scheme: bearer"
+  body:
+    type: json
+    content: |-
+      {
+        "classId": 6193,
+        "date": "2014-10-12",
+        "items": [
+          {
+            "studentId": 7113,
+            "status": 0,
+            "note": "string"
+          },
+          {
+            "studentId": 9613,
+            "status": 2,
+            "note": "string"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

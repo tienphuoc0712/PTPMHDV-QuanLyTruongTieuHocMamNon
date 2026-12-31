@@ -1,0 +1,11 @@
+$kind: http-request
+name: /api/admin/users
+url: "{{baseUrl}}/api/admin/users?search=string&page=1&size=20"
+method: GET
+queryParams:
+  search: string
+  page: "1"
+  size: "20"
+settings: {}
+examples: ./.resources/-api-admin-users.resources/examples
+order: 2000

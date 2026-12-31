@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/files/students
+url: "{{baseUrl}}/api/files/students?format=xlsx"
+method: GET
+queryParams:
+  format: xlsx
+settings: {}
+examples: ./.resources/-api-files-students.resources/examples
+order: 2000

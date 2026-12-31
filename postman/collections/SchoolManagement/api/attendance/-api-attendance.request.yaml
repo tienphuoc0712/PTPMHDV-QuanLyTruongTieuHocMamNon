@@ -1,0 +1,10 @@
+$kind: http-request
+name: /api/attendance
+url: "{{baseUrl}}/api/attendance?classId=1009&date=1978-10-23"
+method: GET
+queryParams:
+  classId: "1009"
+  date: 1978-10-23
+settings: {}
+examples: ./.resources/-api-attendance.resources/examples
+order: 2000

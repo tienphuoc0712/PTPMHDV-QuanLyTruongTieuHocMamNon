@@ -1,0 +1,9 @@
+$kind: http-request
+name: /api/admin/audit-logs
+url: "{{baseUrl}}/api/admin/audit-logs?page=1"
+method: GET
+queryParams:
+  page: "1"
+settings: {}
+examples: ./.resources/-api-admin-audit-logs.resources/examples
+order: 1000

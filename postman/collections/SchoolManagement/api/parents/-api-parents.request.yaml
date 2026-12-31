@@ -1,0 +1,7 @@
+$kind: http-request
+name: /api/parents
+url: "{{baseUrl}}/api/parents"
+method: GET
+settings: {}
+examples: ./.resources/-api-parents.resources/examples
+order: 3000

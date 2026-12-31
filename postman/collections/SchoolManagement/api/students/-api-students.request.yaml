@@ -1,0 +1,14 @@
+$kind: http-request
+name: /api/students
+url: "{{baseUrl}}/api/students?search=string&classId=1009&sort=string&desc=false&page=1&size=20"
+method: GET
+queryParams:
+  search: string
+  classId: "1009"
+  sort: string
+  desc: "false"
+  page: "1"
+  size: "20"
+settings: {}
+examples: ./.resources/-api-students.resources/examples
+order: 2000

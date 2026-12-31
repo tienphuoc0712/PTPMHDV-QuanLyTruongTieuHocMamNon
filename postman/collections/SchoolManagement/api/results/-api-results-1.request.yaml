@@ -1,0 +1,20 @@
+$kind: http-request
+name: /api/results
+url: "{{baseUrl}}/api/results"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "studentId": 8258,
+      "schoolYear": "string",
+      "term": "string",
+      "subject": "string",
+      "score": 3150.0176542110557,
+      "comment": "string"
+    }
+settings: {}
+examples: ./.resources/-api-results-1.resources/examples
+order: 3000

@@ -1,0 +1,20 @@
+$kind: http-request
+name: /api/teachers/:id
+url: "{{baseUrl}}/api/teachers/:id"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  id: "1009"
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "string",
+      "phone": "string",
+      "email": "string",
+      "userId": "string"
+    }
+settings: {}
+examples: ./.resources/-api-teachers-id.resources/examples
+order: 1000

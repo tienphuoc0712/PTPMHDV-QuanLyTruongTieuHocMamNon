@@ -1,0 +1,11 @@
+$kind: http-request
+name: /api/parents/search
+url: "{{baseUrl}}/api/parents/search?search=string&page=1&size=10"
+method: GET
+queryParams:
+  search: string
+  page: "1"
+  size: "10"
+settings: {}
+examples: ./.resources/-api-parents-search.resources/examples
+order: 1000

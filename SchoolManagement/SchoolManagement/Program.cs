@@ -140,6 +140,11 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Seed:Demo"))
+{
+    using var seedScope = app.Services.CreateScope();
+    await SeedData.RunAsync(seedScope.ServiceProvider.GetRequiredService<AppDbContext>());
+}
 app.UseExceptionHandler();
 app.UseSerilogRequestLogging();
 app.Use(async (ctx, next) =>

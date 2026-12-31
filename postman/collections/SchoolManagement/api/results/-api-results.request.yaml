@@ -1,0 +1,11 @@
+$kind: http-request
+name: /api/results
+url: "{{baseUrl}}/api/results?studentId=1009&schoolYear=string&term=string"
+method: GET
+queryParams:
+  studentId: "1009"
+  schoolYear: string
+  term: string
+settings: {}
+examples: ./.resources/-api-results.resources/examples
+order: 2000
