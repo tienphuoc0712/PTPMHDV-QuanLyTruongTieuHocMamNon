@@ -1,0 +1,54 @@
+﻿<h3>Tổng quan hôm nay</h3>
+<div class="bar">
+    <button>Học sinh: <b>{{rp.sum.students}}</b></button>
+    <button>Lớp: <b>{{rp.sum.classes}}</b></button>
+    <button ng-if="vm.isAdmin">Giáo viên: <b>{{rp.sum.teachers}}</b></button>
+    <button>Có mặt: <b>{{rp.sum.present}}</b></button>
+    <button>Vắng: <b>{{rp.sum.absent}}</b></button>
+    <button>Nghỉ phép: <b>{{rp.sum.excused}}</b></button>
+    <button>Đơn chờ duyệt: <b>{{rp.sum.pendingLeaves}}</b></button>
+</div>
+
+<h3>Báo cáo theo lớp</h3>
+<p class="msg">{{rp.msg}}</p>
+<div class="bar">
+    <select ng-model="rp.classId" ng-options="c.id as c.name for c in vm.classes">
+        <option value="">Chọn lớp</option>
+    </select>
+    Từ <input type="date" ng-model="rp.from"> đến <input type="date" ng-model="rp.to">
+    <input ng-model="rp.year" placeholder="Năm học">
+    <select ng-model="rp.term"><option value="HK1">Học kỳ 1</option><option value="HK2">Học kỳ 2</option></select>
+    <button ng-click="rp.load()" ng-disabled="!rp.classId">Xem báo cáo</button>
+</div>
+
+<h4>Chuyên cần</h4>
+<table>
+    <tr><th>Học sinh</th><th>Có mặt</th><th>Vắng</th><th>Nghỉ phép</th><th>Tỉ lệ có mặt</th></tr>
+    <tr ng-repeat="r in rp.rows">
+        <td>{{r.fullName}}</td>
+        <td>{{r.present}}</td>
+        <td>{{r.absent}}</td>
+        <td>{{r.excused}}</td>
+        <td>
+            <progress ng-if="r.rate != null" max="100" value="{{r.rate}}"></progress>
+            {{r.rate == null ? 'Chưa có dữ liệu' : r.rate + '%'}}
+        </td>
+    </tr>
+</table>
+
+<h4>Kết quả theo môn</h4>
+<table>
+    <tr><th>Môn</th><th>Số điểm</th><th>Trung bình</th><th>Thấp nhất</th><th>Cao nhất</th></tr>
+    <tr ng-repeat="s in rp.results.subjects">
+        <td>{{s.subject}}</td>
+        <td>{{s.count}}</td>
+        <td>{{s.average}}</td>
+        <td>{{s.min}}</td>
+        <td>{{s.max}}</td>
+    </tr>
+</table>
+
+<h4>Điểm trung bình học sinh</h4>
+<table>
+    <tr ng-repeat="s in rp.results.students"><td>{{s.fullName}}</td><td>{{s.average}}</td></tr>
+</table>
