@@ -1,17 +1,58 @@
-﻿<h3>Tổng quan hôm nay</h3>
-<div class="bar">
-    <button>Học sinh: <b>{{rp.sum.students}}</b></button>
-    <button>Lớp: <b>{{rp.sum.classes}}</b></button>
-    <button ng-if="vm.isAdmin">Giáo viên: <b>{{rp.sum.teachers}}</b></button>
-    <button>Có mặt: <b>{{rp.sum.present}}</b></button>
-    <button>Vắng: <b>{{rp.sum.absent}}</b></button>
-    <button>Nghỉ phép: <b>{{rp.sum.excused}}</b></button>
-    <button>Đơn chờ duyệt: <b>{{rp.sum.pendingLeaves}}</b></button>
+﻿<h3>Xin chào, {{vm.user.name}} 👋 <small>{{rp.now | date:'dd/MM/yyyy'}}</small></h3>
+<p class="msg">{{rp.msg}}</p>
+
+<div class="dash">
+    <div>
+        <div class="stats">
+            <div class="stat"><i>🎒</i><div><b>{{rp.sum.present}}/{{rp.sum.students}}</b>Đi học</div></div>
+            <div class="stat orange">
+                <i>⏰</i><div>
+                    <b>{{rp.sum.students - rp.sum.present - rp.sum.absent - rp.sum.excused}}</b>Chưa điểm danh
+                </div>
+            </div>
+            <div class="stat blue"><i>📩</i><div><b>{{rp.sum.excused}}</b>Nghỉ có phép</div></div>
+            <div class="stat red"><i>❌</i><div><b>{{rp.sum.absent}}</b>Nghỉ không phép</div></div>
+        </div>
+
+        <div class="card">
+            <h3>Tình hình điểm danh hôm nay</h3>
+            <div><span class="dot g"></span>Có mặt <span class="dot b"></span>Có phép <span class="dot r"></span>Không phép</div>
+            <div class="row" ng-repeat="c in rp.chart">
+                <span>{{c.name}}</span>
+                <div class="track">
+                    <div class="g" ng-style="{width: c.present + '%'}"></div>
+                    <div class="b" ng-style="{width: c.excused + '%'}"></div>
+                    <div class="r" ng-style="{width: c.absent + '%'}"></div>
+                </div>
+                <span>{{c.total}} bé</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🔔 Tương tác phụ huynh</h3>
+        <button class="link a" ng-click="vm.tab='attendance'">{{rp.pending.length}} đơn xin nghỉ <span>➜</span></button>
+        <button class="link d" ng-click="vm.tab='messages'">{{rp.unread}} tin nhắn chưa đọc <span>➜</span></button>
+        <button class="link c" ng-click="vm.tab='notices'">{{rp.notices}} thông báo mới <span>➜</span></button>
+    </div>
+</div>
+
+<h3>Đơn xin nghỉ chờ duyệt <span class="badge">{{rp.pending.length}}</span></h3>
+<p ng-if="!rp.pending.length">Không có đơn nào đang chờ.</p>
+<div class="people">
+    <div class="card" ng-repeat="l in rp.pending">
+        <div class="who">
+            <div class="avatar">{{l.studentName.split(' ').pop().charAt(0)}}</div>
+            <div><b>{{l.studentName}}</b><br>{{l.fromDate | date:'dd/MM'}} - {{l.toDate | date:'dd/MM/yyyy'}}</div>
+        </div>
+        <p>{{l.reason}}</p>
+        <button class="soft" ng-click="rp.reject(l)">Từ chối</button>
+        <button ng-click="rp.approve(l)">✓ Xác nhận</button>
+    </div>
 </div>
 
 <h3>Báo cáo theo lớp</h3>
-<p class="msg">{{rp.msg}}</p>
-<div class="bar">
+<div class="bar card">
     <select ng-model="rp.classId" ng-options="c.id as c.name for c in vm.classes">
         <option value="">Chọn lớp</option>
     </select>
@@ -21,34 +62,36 @@
     <button ng-click="rp.load()" ng-disabled="!rp.classId">Xem báo cáo</button>
 </div>
 
-<h4>Chuyên cần</h4>
-<table>
-    <tr><th>Học sinh</th><th>Có mặt</th><th>Vắng</th><th>Nghỉ phép</th><th>Tỉ lệ có mặt</th></tr>
-    <tr ng-repeat="r in rp.rows">
-        <td>{{r.fullName}}</td>
-        <td>{{r.present}}</td>
-        <td>{{r.absent}}</td>
-        <td>{{r.excused}}</td>
-        <td>
-            <progress ng-if="r.rate != null" max="100" value="{{r.rate}}"></progress>
-            {{r.rate == null ? 'Chưa có dữ liệu' : r.rate + '%'}}
-        </td>
-    </tr>
-</table>
+<div ng-if="rp.rows">
+    <h3>Chuyên cần</h3>
+    <table>
+        <tr><th>Học sinh</th><th>Có mặt</th><th>Vắng</th><th>Nghỉ phép</th><th>Tỉ lệ có mặt</th></tr>
+        <tr ng-repeat="r in rp.rows">
+            <td>{{r.fullName}}</td>
+            <td>{{r.present}}</td>
+            <td>{{r.absent}}</td>
+            <td>{{r.excused}}</td>
+            <td>
+                <progress ng-if="r.rate != null" max="100" value="{{r.rate}}"></progress>
+                {{r.rate == null ? 'Chưa có dữ liệu' : r.rate + '%'}}
+            </td>
+        </tr>
+    </table>
 
-<h4>Kết quả theo môn</h4>
-<table>
-    <tr><th>Môn</th><th>Số điểm</th><th>Trung bình</th><th>Thấp nhất</th><th>Cao nhất</th></tr>
-    <tr ng-repeat="s in rp.results.subjects">
-        <td>{{s.subject}}</td>
-        <td>{{s.count}}</td>
-        <td>{{s.average}}</td>
-        <td>{{s.min}}</td>
-        <td>{{s.max}}</td>
-    </tr>
-</table>
+    <h3>Kết quả theo môn</h3>
+    <table>
+        <tr><th>Môn</th><th>Số điểm</th><th>Trung bình</th><th>Thấp nhất</th><th>Cao nhất</th></tr>
+        <tr ng-repeat="s in rp.results.subjects">
+            <td>{{s.subject}}</td>
+            <td>{{s.count}}</td>
+            <td>{{s.average}}</td>
+            <td>{{s.min}}</td>
+            <td>{{s.max}}</td>
+        </tr>
+    </table>
 
-<h4>Điểm trung bình học sinh</h4>
-<table>
-    <tr ng-repeat="s in rp.results.students"><td>{{s.fullName}}</td><td>{{s.average}}</td></tr>
-</table>
+    <h3>Điểm trung bình học sinh</h3>
+    <table>
+        <tr ng-repeat="s in rp.results.students"><td>{{s.fullName}}</td><td>{{s.average}}</td></tr>
+    </table>
+</div>

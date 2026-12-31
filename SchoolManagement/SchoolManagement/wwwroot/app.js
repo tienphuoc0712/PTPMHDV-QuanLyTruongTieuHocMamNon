@@ -49,7 +49,7 @@
                 vm.user = r.data;
                 vm.isAdmin = r.data.roles.indexOf('Admin') >= 0;
                 vm.isStaff = vm.isAdmin || r.data.roles.indexOf('Teacher') >= 0;
-                vm.tab = 'students';
+                vm.tab = vm.isStaff ? 'reports' : 'students';
                 reload();
             }, fail);
         }
